@@ -1,165 +1,86 @@
+**[English](README.md)** | [Русский](README.ru.md) | [فارسی](README.fa.md)
+
 # AI Unlocker
 
-Утилита локальной сетевой маршрутизации, настройки DNS/прокси и совместимости среды для Windows, Linux и macOS, поддерживающая Antigravity 2.0, Antigravity IDE, Antigravity CLI и расширение Antigravity для VS Code. Настройка выполняется локально один раз для компьютера, а после обновлений клиента локальная конфигурация автоматически восстанавливается.
+A local network routing, DNS/proxy configuration, and environment compatibility utility for Windows, Linux, and macOS supporting Antigravity 2.0, Antigravity IDE, Antigravity CLI, and the Antigravity extension for VS Code. Configuration is applied locally once per machine, and after client updates the local setup is automatically restored.
 
-## Установка
+Video guide: https://youtu.be/aybWT_7wtqA
 
-1. Скачайте установщик `AI_Unlocker_setup-<версия>.exe` в [Releases](https://github.com/confeden/Antigravity/releases), запустите его и откройте **AI Unlocker** из меню «Пуск». Установите Antigravity с [официального сайта](https://antigravity.google/download).
-2. Запустите программу **от имени администратора** (правой кнопкой по файлу). Права администратора требуются для установки локальной сетевой службы и правил DNS; без них применяется только локальная конфигурация клиента.
-3. Нажмите **«Включить всё»** (Antigravity закроется на пару секунд).
-4. Запустите Antigravity, войдите в аккаунт и напишите что-нибудь в чат. Карточка вверху окна станет зелёной: **«Работает. Модель ответила …»**.
+## Installation
 
-Любой переключатель можно выключить: выключение и есть откат этой части.
+1. Download the `AI_Unlocker_setup-<version>.exe` installer from [Releases](https://github.com/confeden/Antigravity/releases), run it, and open **AI Unlocker** from the Start menu. Install Antigravity from the [official website](https://antigravity.google/download).
+2. Run the program **as administrator** (right-click the file). Administrator privileges are required to install the local network service and DNS rules; without them, only the local client configuration is applied.
+3. Click **“Enable all”** (Antigravity will close for a couple of seconds).
+4. Launch Antigravity, sign in to your account, and send a message in chat. The card at the top of the window will turn green: **“Working. Model replied …”**.
 
-AI Unlocker проверяет GitHub Releases при каждом открытии окна и затем раз в 8 часов. Кнопка **«Обновить AI Unlocker»** скачивает установщик для вашей системы, проверяет его и перезапускает AI Unlocker с теми же правами. Настройки сохраняются, IDE можно оставить открытыми. В Windows опция **«Автозапуск оболочки AI Unlocker»** запускает окно при входе в систему.
+Any switch can be turned off: turning it off reverts that part.
 
-Свой DNS: в «Настройках для опытных» можно вписать свой DNS-сервер (IPv4). Он участвует в пуле наравне с остальными, и каждый его ответ сверяется с эталонным, поэтому сервер без подмены ничего не ломает.
+AI Unlocker checks GitHub Releases every time the window opens and every 8 hours thereafter. The **“Update AI Unlocker”** button downloads the installer for your system, verifies it, and restarts AI Unlocker with the same privileges. Settings are preserved and IDEs can stay open. On Windows, **“Autostart AI Unlocker shell”** launches the window at sign-in.
 
-## С VPN и без
+Custom DNS: in Settings you can enter your own DNS server(s) (IPv4, DoH, or DoT). They join the pool alongside the built-in providers, and every response is verified against a reference resolver.
 
-Ничего настраивать не нужно, ни с VPN, ни с чужим DNS. Трафик настроенных хостов проходит через локальную службу на вашем компьютере без перехвата системным VPN. Маршрут выбирается автоматически по тому, **на каком реально получен ответ сервера**, а не по задержке; маршрут с ошибкой временно откладывается.
+## Languages
 
-### Браузеры в Windows
+AI Unlocker supports **English**, **Русский** (Russian), and **فارسی** (Persian). It automatically detects your system language on first launch, and you can switch languages anytime from the sidebar (`EN` / `RU` / `FA`), the Settings tab, in the terminal UI (`l`), or via `--lang en|ru|fa`.
 
-Расширение **AI Unlocker** открывает нейросети в обычных вкладках Chrome, Edge и Яндекс Браузера. В разделе **«Интеграция» → «Браузеры»** один переключатель **Выкл. / FREE / PAID** управляет всеми профилями, где подключено расширение.
+## With and without VPN
 
-| Режим | Какие сайты идут через AI Unlocker |
-|---|---|
-| FREE | Gemini и Google AI Studio |
-| PAID | Gemini, Google AI Studio, ChatGPT, Claude, NotebookLM и Google Flow |
-| Выкл. | Все сайты используют обычное подключение. Расширение остаётся на месте. |
+Nothing extra needs to be configured, whether you use a VPN or custom DNS. Traffic for configured hosts goes through the local service on your PC without being intercepted by a system VPN. The route is chosen automatically based on **which route actually received a server response**, not latency; failing routes are temporarily deferred.
 
-**Первое подключение** выполняется один раз в каждом нужном профиле. Если раньше включали маршрут всех сайтов, сначала нажмите «Снять прежние настройки браузеров».
+## Terminal version (TUI)
 
-1. В AI Unlocker нажмите «Подключить Chrome», «Подключить Edge» или «Подключить Яндекс Браузер». Приложение скопирует путь к папке и откроет страницу расширений.
-2. В браузере включите «Режим разработчика» и нажмите «Загрузить распакованное расширение». Вставьте путь с помощью **Ctrl+V** и выберите папку.
-3. Выберите FREE или PAID в AI Unlocker и обновите уже открытые вкладки нейросетей.
-
-Если страница не открылась автоматически, например при первом подключении с правами администратора, нажмите на её адрес в AI Unlocker и вставьте его в адресную строку браузера. Для Chrome это `chrome://extensions/`, для Edge — `edge://extensions/`, для Яндекс Браузера — `browser://extensions/`. Путь к папке тоже копируется щелчком.
-
-На значке всегда **AI**. Нажмите его, чтобы посмотреть режим и состояние подключения. Если переместили portable, нажмите кнопку своего браузера в новом экземпляре AI Unlocker. Чтобы применить обновление, нажмите **↻** на карточке расширения. Повторно выбирать папку не нужно.
-
-Маршрут охватывает HTTPS и защищённые WebSocket на порту 443 для [адресов сервисов](windows/ai-unlocker/sites.json). В PAID он включает вход через OpenAI, API, файлы и статические ресурсы ChatGPT и Claude. Для файлов и артефактов поддерживаются также поддомены `oaistatic.com`, `oaiusercontent.com` и `claudeusercontent.com`. Вход через Google и Apple, обычный поиск Google и приватные окна используют обычное подключение. Шлюз получает имя узла. AI Unlocker не расшифровывает TLS и не устанавливает сертификаты.
-
-**NotebookLM и Google Flow.** Поддерживаются прежний и новый адреса NotebookLM (`notebooklm.google.com` и `notebook.google.com`), а также `flow.google.com` и переходы с `labs.google`. Правило для `labs.google` действует на весь этот домен. В PAID при открытии Flow расширение применяет настройку интерфейса из Flow Unlocker. После смены режима обновите вкладку. Требования Google к аккаунту, возрасту и подписке сохраняются.
-
-**Если Google показывает два разных IP и просит проверку.** Страница проверки открывается на `www.google.com`. В режиме PAID на этой странице нажмите значок **AI** и выберите **«Проверка через PAID»**. Страница перезагрузится. Если Google предложит CAPTCHA, пройдите её самостоятельно. На это время **весь `www.google.com` в обычном профиле, включая поиск**, идёт через PAID. Расширение снимает правило после выхода со страницы, закрытия вкладки или через три минуты. Можно завершить проверку раньше через меню AI. Если Google по-прежнему ограничивает запросы с этого IP, повторите попытку позднее.
-
-Расширение временно задаёт правило выбора прокси в обычном профиле. Если уже настроен прокси или сценарий PAC, AI Unlocker сохраняет его и показывает предупреждение. Системные параметры, политики браузеров и брандмауэр остаются без изменений.
-
-Если страница открылась через VPN в обход AI Unlocker, на ней появится подсказка. Название VPN, например HAPP, показывается только при подтверждённом маршруте через его адаптер. Если страница не загрузилась, нажмите значок **AI**.
-
-## Терминальная версия (TUI)
-
-Для сервера по SSH или если окно не открывается. Команда сама берёт последнюю версию.
+For a server over SSH or when the GUI window does not open. The command automatically fetches the latest release:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/confeden/Antigravity/main/tui.sh | sh
 ```
 
-В PowerShell от администратора:
+In PowerShell as administrator:
 
 ```powershell
 irm https://raw.githubusercontent.com/confeden/Antigravity/main/tui.ps1 | iex
 ```
 
-Стрелки: выбор, Пробел: включить или выключить, `q`: выход.
+Arrow keys: navigate, Space/Enter: toggle, `l`: switch language, `q`: quit.
 
 ## Linux
 
-Распакуйте `AG_<версия>_linux.tar.gz` (x86-64) и выполните `bash install.sh`. Открывайте **AI Unlocker** из меню приложений. Если Antigravity стоит в папке root (`/opt`), пароль через pkexec понадобится только для записи патча.
-
-### Gemini Web в Linux · тестовая версия
-
-1. Установите [Google Chrome Stable](https://www.google.com/chrome/) для Linux. Откройте **«Интеграция» → «Gemini Web»** и нажмите **«Добавить в меню»**.
-2. Запустите **Gemini (AI Unlocker)** из меню приложений. Сайт Google откроется в отдельном профиле Chrome. При первом запуске выбран FREE. Доступность сервиса зависит от сети и выбранного маршрута FREE.
-3. Для PAID подключите устройство на вкладке «Обзор», закройте окно Gemini, выберите PAID на вкладке «Интеграция» и снова откройте тот же ярлык. Понадобятся Wayland, `bubblewrap`, `xdg-dbus-proxy` и поддержка сетевых пространств имён. Если изоляция недоступна, запуск в PAID остановится.
-
-Переключение сохраняет профиль Gemini и не меняет сетевые настройки обычного Chrome. Для перехода на FREE сначала закройте окно Gemini. Удаление ярлыка не удаляет данные профиля `~/.config/ai-unlocker-gemini`. Нативный [Gemini для компьютера](https://gemini.google/desktop/) доступен для Windows и macOS.
-
-Если сайт открывается, а при отправке запроса появляется ошибка региона **1060**, текущий выход FREE не подошёл для этого запроса. Проверьте другой доступный маршрут FREE или выберите PAID. Gemini CLI в терминале запускается отдельно и не использует этот ярлык.
-
-#### Обычная вкладка Chrome
-
-Можно сохранить текущий аккаунт и открывать Gemini во вкладке того же профиля. Добавьте Gemini в меню, как описано выше. Затем один раз подключите расширение в **Google Chrome Stable для Linux**.
-
-1. В AI Unlocker выберите **«Интеграция» → «Gemini Web» → «Обычная вкладка Chrome» → «Подготовить и скопировать путь»**.
-2. Откройте `chrome://extensions`, включите **«Режим разработчика»** и нажмите **«Загрузить распакованное расширение»**. В окне выбора папки нажмите **Ctrl+L**, вставьте скопированный путь и подтвердите выбор. По умолчанию это `~/.local/share/ai-unlocker-gemini-tab`.
-3. Закрепите **AI Unlocker** на панели Chrome и нажмите его значок. В открывшейся вкладке появится Gemini. Синий значок **PAID** или зелёный **FREE** показывает активный маршрут. Чтобы сменить режим или запустить отдельное окно, закройте все вкладки, открытые через значок.
-
-Если расширение уже подключено, нажмите **«Обновить и скопировать путь»** в AI Unlocker. На странице `chrome://extensions` нажмите круговую стрелку **↻** на карточке расширения. Повторно выбирать папку не нужно.
-
-Пока открыта хотя бы одна такая вкладка, Chrome направляет адреса `gemini.google.com`, `gemini.google`, `gemini.gstatic.com` и `geminiweb-pa.clients6.google.com` по выбранному маршруту во всём обычном профиле. Это касается и других вкладок, обращающихся к тем же адресам. Вход в Google и общие ресурсы Google остаются на обычном соединении. Расширение не получает доступа к истории, cookies или содержимому страниц. Режим инкогнито исключён.
-
-Если Chrome уже использует сторонний прокси, действует политика или расширение не может подтвердить отсутствие системного прокси, запуск остановится. После закрытия последней вкладки расширение снимает свою настройку. Обычная вкладка не изолирована от сети. При отключении расширения, потере связи или восстановлении вкладок после перезапуска возможен прямой выход. Для строгой изоляции PAID используйте отдельное окно **Gemini (AI Unlocker)**.
-
-Команда `~/.local/share/ag-unlocker/ag_unlocker --gemini-web --install-tab` подготавливает файлы и печатает путь к папке. Для удаления закройте вкладки, выберите **«Убрать подключение к Chrome»** или выполните `~/.local/share/ag-unlocker/ag_unlocker --gemini-web --remove-tab`, затем удалите расширение на `chrome://extensions`.
-
-#### WSL и Windows
-
-В Ubuntu с WSLg для FREE можно использовать лицензию FREE, уже подключённую и включённую в AI Unlocker на этом ПК с Windows. Для этого нужны совместимые сборки обеих версий и разрешённый запуск программ Windows из WSL. В терминале WSL один раз выполните команду, указав свой путь к приложению Windows.
-
-```bash
-~/.local/share/ag-unlocker/ag_unlocker --gemini-web --install --wsl-free "/mnt/c/Apps/AI_Unlocker_test.exe"
-```
-
-Команда сохраняет путь к программе и оставляет выбранный режим без изменений. Настройка общая для ярлыка и расширения. В FREE Windows проверяет лицензию и устанавливает соединения, код лицензии остаётся в Windows. Убедитесь, что в Windows включена именно лицензия FREE. Одного отключения PAID недостаточно. В PAID оба варианта используют привязку устройства Linux. Вернуться к настройкам FREE самой Ubuntu можно командой `~/.local/share/ag-unlocker/ag_unlocker --gemini-web --install --local-free`.
-
-Если в ярлыке выбран FREE, для разового запуска через HTTP-прокси HAPP на Windows (`127.0.0.1:10809`) выполните `~/.local/share/ag-unlocker/ag_unlocker --gemini-web --gui --wsl-happ "/mnt/c/Apps/AI_Unlocker_test.exe"`. Доступность Gemini зависит от выхода HAPP. Оба варианта связи с Windows не открывают порт в локальной сети и при обрыве не переходят на обычную сеть. В PAID вспомогательный процесс Windows не запускается.
+Extract `AG_<version>_linux.tar.gz` (x86-64) and run `bash install.sh`. Open **AI Unlocker** from your applications menu. If Antigravity is installed in root's directory (`/opt`), a `pkexec` password is only requested when writing the patch. See [linux/README.md](linux/README.md).
 
 ## macOS
 
-Нужен Mac с процессором Intel или Apple Silicon и macOS 13 или новее. Для обеих архитектур используется один архив Universal 2. Распакуйте `AG_<версия>_macos.tar.gz` и откройте `Установить.command`. Установщик добавит **AI Unlocker** в папку `~/Applications`. Если macOS заблокирует первый запуск установщика, подтвердите его в «Системные настройки → Конфиденциальность и безопасность».
+Requires a Mac with Apple Silicon and macOS 13 or newer. Extract `AG_<version>_macos.tar.gz` and open `Установить.command`. The installer adds **AI Unlocker** to `~/Applications`. If macOS blocks the first launch, allow it in **System Settings → Privacy & Security**.
 
-### Antigravity CLI через PAID на Mac · BETA
+## Troubleshooting
 
-Режим доступен в ветке `codex/macos-ci`. В выпуске 2.42.0 его ещё нет. Для проверки используется нативный [Antigravity CLI 1.6.0](https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.0).
+Check the card at the top of the window: it explains what is blocking it (antivirus, firewall, another program) and what to do. If that didn't help, ask in the Telegram group.
 
-1. В «Интеграции» найдите **Antigravity CLI**. Если доступна кнопка **«Пропатчить»**, нажмите её.
-2. Для действующей лицензии введите код из 8 цифр в «Настройках». Чтобы подключить новую лицензию, на вкладке «Обзор» нажмите **«Открыть Витрину»**.
-3. В «Интеграции» нажмите **«Скопировать команду PAID для agy»** и вставьте её в Терминал. После `--` можно добавить [аргументы agy](https://antigravity.google/docs/cli/reference/).
+## What changes on the system
 
-При стандартной установке отправить один запрос можно такой командой.
+Everything is targeted and reversible via the switches in the window.
 
-```sh
-"$HOME/Applications/AI Unlocker.app/Contents/MacOS/ag_unlocker" --paid-launch antigravity-cli -- -p "Сколько минут в двух часах?"
-```
+1. **Local client configuration** (`language_server.exe`, `agy.exe`): targeted reversible changes are applied (including isolating the local proxy via a separate `AG_LS_PROXY` variable without touching the system `HTTPS_PROXY`). File sizes do not change, and turning off the switch fully reverts the changes.
+2. **Local proxy and service** (`%ProgramData%\AGUnlocker`, port `127.0.0.1:53129`): only `AG_LS_PROXY` points to it. System `HTTPS_PROXY` is untouched, so `git` and browsers continue working as before. TLS is not decrypted and no certificates are installed.
+3. **DNS rules (NRPT)** only for `cloudcode-pa.googleapis.com`, `daily-cloudcode-pa.googleapis.com`, and `aicode.googleapis.com` (voice requests). All other DNS, including account sign-in, takes the normal path.
+4. **IPv4 priority** over IPv6, only if you do not have global IPv6; removed on rollback.
 
-Для каждого запуска AI Unlocker проверяет лицензию и открывает отдельный локальный прокси. Обычная команда `agy` не включает PAID. Общий сервер agy отключён. Изоляция macOS ограничивает сеть и для дочерних инструментов, поэтому прямые подключения по SSH и обращения к локальным сервисам из этого сеанса недоступны. При потере прокси перехода на прямое соединение или FREE нет. Если отсутствует `sandbox-exec` или обнаружен сторонний HTTPS-прокси, запуск отменяется.
+Gemini CLI is not supported due to server-side authentication restrictions.
 
-В GitHub Actions проверяются установка, обновление, запуск CLI и сетевая изоляция. Вход в аккаунт и ответ модели через PAID требуют отдельной проверки на Mac.
-
-## Если не работает
-
-Смотрите карточку вверху окна: она пишет, что мешает (антивирус, файрвол, другая программа) и что делать. Не помогло — напишите об этом в группу.
-
-## Что меняется в системе
-
-Всё точечно и откатывается переключателями в окне.
-
-1. **Локальная конфигурация клиента** (`language_server.exe`, `agy.exe`): применяются точечные обратимые изменения (включая изоляцию локального прокси через отдельную переменную `AG_LS_PROXY`, не затрагивающую системный `HTTPS_PROXY`). Размер файлов не меняется, при отключении изменения полностью откатываются.
-2. **Локальный прокси и служба** (`%ProgramData%\AGUnlocker`, порт `127.0.0.1:53129`). Системный `HTTPS_PROXY` не меняется. Браузеры используют обычный маршрут до отдельного включения на вкладке «Интеграция». TLS не расшифровывается, сертификаты не ставятся.
-3. **DNS-правила (NRPT)** только для `cloudcode-pa.googleapis.com`, `daily-cloudcode-pa.googleapis.com` и `aicode.googleapis.com` (голосовые запросы). Остальной DNS, включая вход в аккаунт, идёт обычным путём.
-4. **Приоритет IPv4** над IPv6, только если у вас нет глобального IPv6; снимается при откате.
-
-Gemini CLI не поддерживается из-за ограничений аутентификации на стороне сервиса.
-
-В открытом коде нет списка встроенных выходов и серверной части маршрута «Прокси из группы» (чтобы чужие серверы не перегружались); без них программа собирается и работает на остальных маршрутах.
+The open-source repository does not include the list of built-in exits or the server side of the “Group proxy” route (to prevent overloading third-party servers); without them, the application still compiles and works on the remaining routes.
 
 ## VirusTotal
 
-Антивирусы могут реагировать на программы без цифровой подписи и со сложным содержимым. Исходный код открыт; если не доверяете - запускайте на виртуальной машине.
+Antiviruses may flag unsigned binaries with complex networking logic. The source code is open; if you do not trust the binary, run it in a virtual machine or build from source.
 
-## Лицензия и отказ от ответственности
+## License and disclaimer
 
-AI Unlocker — независимая сторонняя утилита; она не аффилирована с Google LLC или другими правообладателями и не одобрена ими, все товарные знаки принадлежат их владельцам. Проект не содержит и не распространяет чужой проприетарный код, файлы или ключи. Все изменения выполняются исключительно локально на устройстве пользователя, по его инициативе и полностью обратимы. Пользователь самостоятельно несёт ответственность за соблюдение применимого законодательства и условий использования (ToS/EULA) сторонних сервисов. Полный текст условий — в файле [LICENSE](LICENSE).
+AI Unlocker is an independent third-party utility; it is not affiliated with or endorsed by Google LLC or other rights holders, and all trademarks belong to their respective owners. The project does not contain or distribute third-party proprietary code, files, or keys. All changes are performed strictly locally on the user's device, at their own initiative, and are completely reversible. The user is solely responsible for complying with applicable laws and third-party Terms of Service (ToS/EULA). Full terms are in [LICENSE](LICENSE).
 
 ---
 
-# Создано с ❤️
+# Made with ❤️
 
-🙋 **Группа в Телеграм:** [@nova_txt](https://t.me/nova_txt) — вопросы, новости,
-поддержка.
+🙋 **Telegram group:** [@nova_txt](https://t.me/nova_txt) — questions, news, support.
 
-❤ **[Благодарности](https://nova.gratis/donate/)** — если AI Unlocker оказался полезным.
-Это необязательный способ сказать "спасибо".
+❤ **[Donate](https://nova.gratis/donate/)** — if you found AI Unlocker useful.
+An optional way to say “thank you”.
