@@ -1,0 +1,59 @@
+name: Windows build
+
+on:
+  push:
+    branches:
+      - feature/i18n-en-fa-windows
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release executable
+        run: cargo build --release --locked --target x86_64-pc-windows-msvc --bin ag_unlocker
+
+      - name: Stage portable package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item target/x86_64-pc-windows-msvc/release/ag_unlocker.exe dist/AI-Unlocker.exe
+          Copy-Item LICENSE dist/LICENSE
+          @"
+          AI Unlocker - Windows x64 portable build
+
+          Run AI-Unlocker.exe. For system-wide DNS and network service changes,
+          launch it with administrator privileges.
+
+          This is a portable executable build, not an installer.
+          "@ | Set-Content -Encoding utf8 dist/README.txt
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-Unlocker-Windows-x64
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
