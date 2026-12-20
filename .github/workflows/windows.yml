@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - feature/i18n-en-fa-windows
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
